@@ -72,9 +72,30 @@ async function run(width,height,portable=false){
   assert.equal(url.searchParams.get('q'),'campus study');
   await click('#back');
   await page.locator('#query').waitFor();
+  await click('#customize');
+  await page.locator('#prefs input[name=title]').fill('Course notes');
+  await page.locator('#prefs input[placeholder="example.com"]').fill('example.org/notes');
+  await click('#prefs button[type=submit]');
+  await click('#agenda button');
+  await page.locator('#prefs input[name=title]').fill('Review Java');
+  await click('#prefs button[type=submit]');
+  await click('#customize');
+  await page.locator('#prefs nav button').filter({hasText:'Wallpapers'}).click();
+  await page.locator('#prefs .wallTile').filter({hasText:'Midnight Code'}).click();
+  await click('#prefs .accents [aria-label=Mint]');
+  await click('#applyWall');
+  await page.reload();
+  await page.locator('.links button').filter({hasText:'Course notes'}).waitFor();
+  assert.equal(await page.locator('#agenda .count').innerText(),'1');
+  assert.deepEqual(await page.evaluate(()=>{
+    const prefs=VeloraProfiles.read(VeloraProfiles.field('aster-home-v2'),{});
+    return [prefs.wall,prefs.accent,prefs.tasks[0].name];
+  }),['code',1,'Review Java']);
+  await click('#add');
+  assert.equal(await page.locator('#tabs .tab').count(),2);
   assert.deepEqual(errors,[]);
   assert.deepEqual(unplanned,[]);
-  console.log('PASS',portable?'portable':'web',width,'search, navigation, image preview, profile and bookmark isolation');
+  console.log('PASS',portable?'portable':'web',width,'search, navigation, image preview, profile switching, bookmark isolation, shortcuts, reminders, wallpaper, accent and new tabs');
   await context.close();
 }
 try {

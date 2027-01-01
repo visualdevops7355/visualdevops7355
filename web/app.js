@@ -160,7 +160,7 @@ const wallpaper=(()=>{
  function open(){
   dialog.querySelector('form').remove();
   const box=dialog.querySelector('section');box.className='walls';
-  box.innerHTML='<div class="wallHero"><div></div><strong></strong></div><div class="wallTools"><button id="addWall">＋ Upload photo</button><input type="file" id="wallFile" accept="image/*" hidden><button class="primary" id="applyWall">Apply</button></div><small id="wallStatus" role="status">Personal photos stay in this profile on this device.</small><div class="wallChips"></div><div class="wallGrid"></div>';
+  box.innerHTML='<div class="wallHero"><div></div><strong></strong></div><div class="wallTools"><button id="addWall">+ Upload photo</button><input type="file" id="wallFile" accept="image/*" hidden><button class="primary" id="applyWall">Apply</button></div><small id="wallStatus" role="status">Personal photos stay in this profile on this device.</small><div class="wallChips"></div><div class="wallGrid"></div>';
   const status=$('#wallStatus'),input=$('#wallFile'),grid=$('.wallGrid'),chips=$('.wallChips');
   let group='All',pick=current(),tone=prefs.accent??VeloraProfiles.current().accent??(prefs.theme||'auto');
   const swatches=el('div','','accents'),caption=el('span','Accent colour','accentTitle');
@@ -246,7 +246,7 @@ function home(){
  const b=button('',()=>action('go',a.url));b.style.animationDelay=(i*45)+'ms';
  b.append(el('i',Array.from(a.name)[0].toUpperCase()),el('span',a.name));links.append(b)
  });
- if(prefs.links.length<12){const plus=button('',()=>panel(1));plus.append(el('i','＋'),el('span','Add link'));links.append(plus)}
+ if(prefs.links.length<12){const plus=button('',()=>panel(1));plus.append(el('i','+'),el('span','Add link'));links.append(plus)}
  renderAgenda();
 }
 let dueTimer,seenDue=new Set();

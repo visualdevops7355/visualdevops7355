@@ -171,7 +171,7 @@ window.VeloraProfiles=(()=>{
    row.append(edit);area.append(row)
   }
   panel.append(area);
-  if(all.length<10)panel.append(btn('＋  Add profile',()=>editor(),'addPerson'));
+  if(all.length<10)panel.append(btn('+  Add profile',()=>editor(),'addPerson'));
   panel.append(make('p','Tabs, shortcuts, wallpaper, weather and reminders are saved separately on this device.'));
   const siteNote=!bridge?'Use ↗ to open two profiles side by side. External sites use the current browser’s cookies.':bridge.separateProfiles?.()?'Website cookies are separate on this WebView.':'This WebView shares website sign-ins across profiles.';
   panel.append(make('small',siteNote+' Anyone with access to this device can switch profiles.'))
