@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'none'; object-src 'none'; connect-src https://api.open-meteo.com https://geocoding-api.open-meteo.com; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'none'; base-uri 'none'; form-action https://lens.google.com https://www.google.com https://consent.google.com">
+<title>Velora Browser</title><link rel="stylesheet" href="style.css?v=23"></head>
+<body>
+<header>
+<div class="bar"><b class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="topHue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d5fcff"/><stop offset=".55" stop-color="#b8b4ff"/><stop offset="1" stop-color="#a486ff"/></linearGradient></defs><path fill="url(#topHue)" d="M4 11C15 8 22 12 26 20L34 38 28 53Q25 55 21 47Z"/><path fill="url(#topHue)" d="M23 50Q29 50 33 38L41 17Q44 7 61 8L42 48Q35 62 23 50Z"/><path fill="#fff" d="M33 4Q33 12 41 12Q33 12 33 20Q33 12 25 12Q33 12 33 4Z"/></svg></b><div id="tabs"></div><button id="add" title="New tab">＋</button><button id="review" hidden>Feedback</button><button id="more" aria-label="Velora menu" aria-haspopup="dialog" title="Velora menu"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button></div>
+<div class="bar nav"><button id="back" title="Back">←</button><button id="forward" title="Forward">→</button><button id="reload" title="Reload">↻</button>
+<form id="location"><input id="url" autocomplete="off" placeholder="Search Google or enter an HTTPS address" aria-label="Address"></form>
+<button id="people" aria-label="Profiles" aria-haspopup="dialog"></button></div>
+</header>
+<main>
+<div class="sky"></div>
+<div id="home"><div id="widgets">
+<div class="watch"><div class="dial" aria-hidden="true"><i id="hours"></i><i id="minutes"></i><i id="seconds"></i></div><div><strong id="digital"></strong><small id="clock"></small></div></div>
+<div class="weather"><button id="weatherCity" aria-label="Choose weather city"><span id="place"></span> ⌄</button><div class="forecast"><span id="symbol"></span><strong id="temp">…</strong></div><small id="condition" aria-live="polite">Updating…</small><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo ↗</a></div>
+</div>
+<div id="welcome"></div><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="vio" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d5fcff"/><stop offset=".55" stop-color="#b8b4ff"/><stop offset="1" stop-color="#a486ff"/></linearGradient></defs><path fill="url(#vio)" d="M4 11C15 8 22 12 26 20L34 38 28 53Q25 55 21 47Z"/><path fill="url(#vio)" d="M23 50Q29 50 33 38L41 17Q44 7 61 8L42 48Q35 62 23 50Z"/><path fill="#fff" d="M33 4Q33 12 41 12Q33 12 33 20Q33 12 25 12Q33 12 33 4Z"/></svg> Velora</div>
+<form id="search">
+<input id="query" enterkeyhint="search" required aria-label="Search" autocomplete="off" placeholder="Search or enter address">
+<button type="button" id="camera" title="Search by image" aria-label="Search by image"><svg viewBox="0 0 24 24"><path d="M9 4h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+<button type="submit" id="launch" title="Search" aria-label="Search now"><svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="9"/><path d="m21 21 6 6"/><path d="M14 8q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6" fill="currentColor" stroke="none"/></svg></button>
+</form>
+<dialog id="visual">
+<div class="row"><h2>Visual search</h2><button id="dismiss" aria-label="Close visual search">×</button></div>
+<p>Choose a photo to find similar images and products.</p>
+<div id="media"><canvas hidden></canvas><video autoplay playsinline muted hidden></video><div class="focusFrame"><svg viewBox="0 0 48 48"><path d="M5 16V9q0-4 4-4h7m16 0h7q4 0 4 4v7m0 16v7q0 4-4 4h-7m-16 0H9q-4 0-4-4v-7"/><circle cx="24" cy="24" r="10"/></svg></div></div>
+<div id="pickers"><button id="fromDisk">↑ &nbsp;Upload image</button><button id="fromCamera">◉ &nbsp;Camera</button></div>
+<input type="file" hidden id="galleryFile" accept="image/*"><input type="file" hidden id="shotFile" accept="image/*" capture="environment">
+<div id="photoStatus" aria-live="polite"></div>
+<form id="lensForm" action="https://lens.google.com/v3/upload?hl=en" method="post" enctype="multipart/form-data" target="_blank" rel="noopener noreferrer" hidden>
+<input type="file" name="encoded_image" id="uploadImage" hidden><button type="submit">Search with Google Lens</button></form>
+<small id="consent">Your photo stays on this device until you choose Search with Google Lens. That sends the image to Google.</small>
+</dialog>
+<div class="links"><button data-url="https://github.com/">GitHub ↗︎</button><button data-url="https://developer.mozilla.org/">MDN ↗︎</button><button data-url="https://news.ycombinator.com/">Tech news ↗︎</button></div></div>
+<div id="problem" hidden></div>
+<footer><button id="customize">✧ Customize</button><section id="agenda"></section></footer>
+<div id="page" hidden></div></main>
+<div id="toast" hidden></div><script src="preview.js?v=23"></script><script src="app.js?v=23"></script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a73263505f10a315',t:'MTc5ODgxNTU2Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a73263505f10a315',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
