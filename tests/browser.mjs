@@ -7,9 +7,10 @@ import assert from 'node:assert/strict';
 const browser=await chromium.launch({channel:'chrome', headless:true});
 const capture=process.env.CAPTURE==='1';
 await mkdir('docs',{recursive:true});
-const base='http://127.0.0.1:8080/';
+const live=process.argv.includes('--live');
+const base=live?'https://velora-visualdevops7355.insightfulcherry128.chatgpt.site/':'http://127.0.0.1:8080/';
 const shot=async(page,name)=>{
-  if(!capture)return;
+  if(!capture||live)return;
   await page.mouse.move(0,0);
   await page.waitForTimeout(350);
   await page.screenshot({path:'docs/'+name+'.png',animations:'disabled'});
@@ -31,7 +32,8 @@ async function run(width,height,portable=false){
     return route.abort();
   });
   await page.clock.setFixedTime(new Date('2026-12-29T04:05:00Z'));
-  await page.goto(portable?pathToFileURL(resolve('dist/Velora.html')).href:base);
+  await page.goto(portable?pathToFileURL(resolve('dist/Velora.html')).href:live?base+'?v=23':base);
+  if(live)assert.equal(new URL(page.url()).origin,new URL(base).origin);
   const clickMenu=label=>page.locator('#vMenu [aria-label="'+label+'"]').first().click();
   const click=s=>page.locator(s).first().click();
   await page.locator('#query').waitFor();
@@ -95,11 +97,11 @@ async function run(width,height,portable=false){
   assert.equal(await page.locator('#tabs .tab').count(),2);
   assert.deepEqual(errors,[]);
   assert.deepEqual(unplanned,[]);
-  console.log('PASS',portable?'portable':'web',width,'search, navigation, image preview, profile switching, bookmark isolation, shortcuts, reminders, wallpaper, accent and new tabs');
+  console.log('PASS',portable?'portable':live?'public demo':'web',width,'search, navigation, image preview, profile switching, bookmark isolation, shortcuts, reminders, wallpaper, accent and new tabs');
   await context.close();
 }
 try {
   await run(1360,850);
   await run(390,844);
-  await run(1180,780,true);
+  if(!live)await run(1180,780,true);
 }finally{await browser.close();}
