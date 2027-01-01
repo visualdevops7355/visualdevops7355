@@ -2,15 +2,32 @@
 
 I'm a BCA student learning full-stack development. I like tracing what happens after someone clicks a button, from the browser request to the database write and back to the screen.
 
-## Featured project · CampusHub
+## Featured projects
 
-[Try the live demo](https://campushub-visualdevops7355.insightfulcherry128.chatgpt.site/demo) · [Explore the code](https://github.com/visualdevops7355/CampusHub) · [Read the architecture guide](https://github.com/visualdevops7355/CampusHub/blob/main/docs/ARCHITECTURE.md)
+| Project | Try it | Explore the code |
+| --- | --- | --- |
+| **CampusHub** · College management portal | [Open campus](https://campushub-visualdevops7355.insightfulcherry128.chatgpt.site/demo) | [Repository](https://github.com/visualdevops7355/CampusHub) |
+| **Velora** · Personal browser workspace | [Open Velora](https://velora-visualdevops7355.insightfulcherry128.chatgpt.site/?v=23) | [Web project](https://github.com/visualdevops7355/visualdevops7355/tree/velora) |
+
+### 01 · CampusHub
+
+CampusHub is a college portal for a fictional campus. Submit an assignment as a student, grade it as faculty, then switch back to see the result. The public demo keeps changes in your browser.
 
 [![CampusHub student dashboard with attendance and coursework](https://raw.githubusercontent.com/visualdevops7355/CampusHub/main/docs/student.webp)](https://campushub-visualdevops7355.insightfulcherry128.chatgpt.site/demo)
 
-CampusHub is a college portal for a fictional campus. Try submitting an assignment as a student, grading it as faculty, then switching back to see the result. The public demo keeps changes in your browser.
+**Built with** JavaScript, HTML, CSS, Node.js, SQLite, Cloudflare Workers and D1.
 
-**Project stack** · JavaScript, HTML, CSS, Node.js, SQLite, Cloudflare Workers and D1
+[Try the demo](https://campushub-visualdevops7355.insightfulcherry128.chatgpt.site/demo) · [Source code](https://github.com/visualdevops7355/CampusHub) · [How the portal works](https://github.com/visualdevops7355/CampusHub/blob/main/docs/ARCHITECTURE.md)
+
+### 02 · Velora Browser
+
+Velora lets you keep college work and personal links in separate local profiles. Create a **College** profile, save a bookmark and pick a wallpaper. Switch back to **Personal** to see what stays with each profile.
+
+[![Velora start page with a mountain sunset, clock, weather and shortcuts](https://raw.githubusercontent.com/visualdevops7355/visualdevops7355/velora/docs/home.png)](https://velora-visualdevops7355.insightfulcherry128.chatgpt.site/?v=23)
+
+**Built with** JavaScript, HTML, CSS, Web Storage and IndexedDB. I use Playwright and GitHub Actions to test the interface in Chrome.
+
+[Try the web demo](https://velora-visualdevops7355.insightfulcherry128.chatgpt.site/?v=23) · [Source code](https://github.com/visualdevops7355/visualdevops7355/tree/velora) · [Testing guide](https://github.com/visualdevops7355/visualdevops7355/blob/velora/docs/TESTING.md)
 
 ## What I'm learning
 
