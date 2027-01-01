@@ -3,3 +3,8 @@
 node_modules/
 .env*
 *.log
+/build/
+*.pfx
+*.jks
+*.keystore
+*.p12
