@@ -1,19 +1,40 @@
-# Hi, I'm Vishal 👋
+# Velora Browser
 
-I'm a BCA student learning full-stack development. I like tracing what happens after someone clicks a button, from the browser request to the database write and back to the screen.
+A browser project for Windows and Android with a personal start page, local profiles, tab groups and bookmarks. Try the interface from a regular browser without installing anything.
 
-## Featured project · CampusHub
+**[Open the interactive demo](https://velora-visualdevops7355.insightfulcherry128.chatgpt.site/?v=23)** · [Test guide](docs/TESTING.md) · [Report an issue](https://github.com/visualdevops7355/visualdevops7355/issues/new?title=%5BVelora%5D%20)
 
-[Try the live demo](https://campushub-visualdevops7355.insightfulcherry128.chatgpt.site/demo) · [Explore the code](https://github.com/visualdevops7355/CampusHub) · [Read the architecture guide](https://github.com/visualdevops7355/CampusHub/blob/main/docs/ARCHITECTURE.md)
+## Try it in a minute
 
-[![CampusHub student dashboard with attendance and coursework](https://raw.githubusercontent.com/visualdevops7355/CampusHub/main/docs/student.webp)](https://campushub-visualdevops7355.insightfulcherry128.chatgpt.site/demo)
+1. Choose the avatar beside the address bar. Create a **College** profile and pick a new picture.
+2. Open **Customize** and choose another wallpaper. Add a shortcut or a reminder.
+3. Open **Bookmarks** from the three-dot menu. Save a link, then switch back to **Personal**. Your new bookmarks and settings belong to the College profile.
+4. Return to **College** and reload to check what persists.
 
-CampusHub is a college portal for a fictional campus. Try submitting an assignment as a student, grading it as faculty, then switching back to see the result. The public demo keeps changes in your browser.
+The web demo opens external pages in separate tabs. It uses the browser's storage on the current device. A local profile is a way to organize your work. Anyone on the same device can switch profiles.
 
-**Project stack** · JavaScript, HTML, CSS, Node.js, SQLite, Cloudflare Workers and D1
+## Platforms
 
-## What I'm learning
+| Edition | Technology | Scope |
+| --- | --- | --- |
+| Web demo | HTML, CSS and JavaScript | Test the start page, profiles, saved links, appearance and tab controls. |
+| Windows | Electron and Chromium | Desktop browsing, split view, workspaces and keyboard shortcuts. Internal test build. |
+| Android | Java and Android System WebView | Native navigation and camera or file-picker integration. Device validation is ongoing. |
 
-- Building responsive interfaces that work on phones and laptops
-- Designing APIs and testing who can read or update each record
-- Practising Java and data structures alongside web development
+## Web development
+
+Use Node.js 22 or newer. The snapshot tool retrieves the static website files from the official public demo and validates the expected version, file types and page controls. It never reads browser data. Use it only if the web directory is absent.
+
+```sh
+node tools/snapshot.mjs
+node tools/verify.mjs
+python -m http.server 8080 --bind 127.0.0.1 --directory web
+```
+
+Open [localhost:8080](http://127.0.0.1:8080/). Local storage is scoped to the browser origin.
+
+## Data and privacy
+
+Bookmarks, shortcuts, appearance and reminders are stored locally. Web searches go to the chosen search engine. Weather uses Open-Meteo. Image search displays a local preview before you choose whether to submit the image to Google Lens.
+
+Built by [Vishal](https://github.com/visualdevops7355). Also see [CampusHub](https://github.com/visualdevops7355/CampusHub).
