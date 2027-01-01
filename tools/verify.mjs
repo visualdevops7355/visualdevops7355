@@ -27,6 +27,8 @@ export async function verifyBundle(root) {
     if(file.endsWith('.js')) new Script(source,{filename:file});
   }
   const html=data['index.html'];
+  assert.equal((html.match(/<script\b/gi)||[]).length,2,'unexpected embedded script');
+  assert.doesNotMatch(html,/cdn-cgi|__CF\$|<iframe/i);
   for(const id of ['people','camera','search','query','url','galleryFile','shotFile','customize','agenda'])
     assert(html.includes('id="'+id+'"'),'Missing control '+id);
   assert.match(html,/Content-Security-Policy/i);

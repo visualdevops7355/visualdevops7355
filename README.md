@@ -21,17 +21,16 @@ The web demo opens external pages in separate tabs. It uses the browser's storag
 | Windows | Electron and Chromium | Desktop browsing, split view, workspaces and keyboard shortcuts. Internal test build. |
 | Android | Java and Android System WebView | Native navigation and camera or file-picker integration. Device validation is ongoing. |
 
-## Web development
+## Run locally
 
-Use Node.js 22 or newer. The snapshot tool retrieves the static website files from the official public demo and validates the expected version, file types and page controls. It never reads browser data. Use it only if the web directory is absent.
+With Python 3 and Node.js 22 or newer, start from the project root.
 
 ```sh
-node tools/snapshot.mjs
 node tools/verify.mjs
-python -m http.server 8080 --bind 127.0.0.1 --directory web
+python3 -m http.server 8080 --bind 127.0.0.1 --directory web
 ```
 
-Open [localhost:8080](http://127.0.0.1:8080/). Local storage is scoped to the browser origin.
+Open [localhost:8080](http://127.0.0.1:8080/). Run `node tools/portable.mjs` to create a single-file demo in `dist/Velora.html`. This branch contains the web project.
 
 ## Data and privacy
 

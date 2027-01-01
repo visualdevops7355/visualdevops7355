@@ -1,0 +1,62 @@
+name: Package Velora preview
+on:
+  push:
+    branches: [velora]
+    paths:
+      - .github/workflows/preview.yml
+      - tools/portable.mjs
+      - tests/browser.mjs
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      CAPTURE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify static files and build a portable demo
+        run: node tools/portable.mjs
+      - name: Install browser test dependency
+        run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
+      - name: Test the desktop, mobile and portable interfaces
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory web >/dev/null 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8080/ -o /dev/null
+          node tests/browser.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: velora-web-preview
+          retention-days: 2
+          path: |
+            docs/home.png
+            docs/mobile.png
+            docs/profiles.png
+            dist/Velora.html
+  publish:
+    needs: build
+    if: github.repository == 'visualdevops7355/visualdevops7355' && github.ref == 'refs/heads/velora'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: velora-web-preview
+      - name: Publish the tested preview and screenshots
+        run: |
+          git add -- docs/home.png docs/mobile.png docs/profiles.png dist/Velora.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || git commit -m "Add portable web demo and screenshots from the browser tests"
+          git push origin HEAD:refs/heads/velora
