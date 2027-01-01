@@ -1,0 +1,34 @@
+name: Velora Windows
+on:
+  push:
+    branches: [velora]
+    paths: ['native/windows/**', 'native/*.mjs', 'native/*.js', 'web/**', '.github/workflows/windows.yml']
+  pull_request:
+    branches: [velora]
+    paths: ['native/windows/**', 'native/*.mjs', 'native/*.js', 'web/**', '.github/workflows/windows.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify runtime, package the UI and test-sign the installer
+        shell: pwsh
+        run: ./native/windows/build.ps1
+      - name: Install, browse and uninstall on a fresh Windows runner
+        shell: pwsh
+        run: ./native/windows/test.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: velora-windows-preview
+          path: out/Velora-0.24.0-Setup-x64.exe
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

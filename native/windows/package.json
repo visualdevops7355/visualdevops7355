@@ -1,0 +1,9 @@
+{
+  "name": "velora-preview",
+  "productName": "Velora Preview",
+  "description": "Velora browser for Windows, public test edition",
+  "version": "0.24.0",
+  "main": "main.cjs",
+  "private": true,
+  "author": "Vishal"
+}
