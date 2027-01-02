@@ -1,0 +1,60 @@
+name: Publish Velora 0.24 preview
+on:
+  push:
+    branches: [velora]
+    paths: ['.github/workflows/publish-024.yml']
+permissions: {}
+jobs:
+  publish:
+    if: github.repository == 'visualdevops7355/visualdevops7355' && github.ref == 'refs/heads/velora'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Fetch only the checked builds by immutable ID
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          for id in 53165358505 53254002117 53255336320 53165066407; do
+            test "$(gh api "repos/$repo/actions/runs/$id" --jq .conclusion)" = success
+          done
+          gh api "repos/$repo/actions/artifacts/18412217517/zip" > windows.zip
+          gh api "repos/$repo/actions/artifacts/18449110256/zip" > android.zip
+          echo '482fc220c62d1801b083d24602ff6dff4f67d22fa5aad0b32f95ee6aced1e4da  windows.zip' | sha256sum -c -
+          echo 'c62df588e8902d8bfe03cb4185e22138bed8e53d0c7ea889ca5fc38faa8776c0  android.zip' | sha256sum -c -
+          unzip -p windows.zip Velora-0.24.0-Setup-x64.exe > Velora-0.24.0-Setup-x64.exe
+          unzip -p android.zip Velora-0.24.0-Android.apk > Velora-0.24.0-Android.apk
+          echo '27fa0842237abfe56c54d0e59e1c8714bd6b1322a91223ceeb0182e60aab86c8  Velora-0.24.0-Setup-x64.exe' | sha256sum -c -
+          echo 'ff57fcd09235f5fdec07b0936e192933f7bc236301cc9ae14c6b5286ae5fa950  Velora-0.24.0-Android.apk' | sha256sum -c -
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$repo/contents/dist/Velora.html?ref=$GITHUB_SHA" > Velora-Web.html
+          test "$(git hash-object Velora-Web.html)" = '4a92f849a170ca58e8647db89a420cf4182f8e52'
+          sha256sum Velora-* > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Publish an explicitly labelled prerelease without replacing existing tags
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > release-notes.md <<'NOTES'
+          ## Velora Browser · 0.24 preview
+
+          [Try the web demo](https://velora-visualdevops7355.insightfulcherry128.chatgpt.site/?v=23) · [Source](https://github.com/visualdevops7355/visualdevops7355/tree/velora-v0.24.0-preview) · [Testing guide](https://github.com/visualdevops7355/visualdevops7355/blob/velora/docs/TESTING.md)
+
+          **Test builds only.** The native apps use temporary self-signed certificates. Windows may show an unknown publisher. Keep operating system protections enabled. Use non-sensitive data on a test device. The web demo needs no installation.
+
+          - **Windows x64** — the setup EXE installs Velora Preview for the current user. The Windows runner installed it, opened an HTTPS page, checked tab navigation and uninstalled it.
+          - **Android 10+** — the APK uses Android System WebView. Tested on an Android 15 emulator. Physical devices and camera hardware still need testing.
+          - **Web** — open Velora-Web.html locally for the 0.23 interface. Web links open separately. The native apps load sites in Velora.
+          - **SHA256SUMS.txt** — file digests for all three downloads.
+
+          Profiles keep bookmarks, shortcuts and preferences on the current device. Android shares website cookies across profiles. There is no Velora account, cloud sync or AI Research service. Test keys rotate between builds. Save your bookmarks before changing versions.
+
+          [Report a reproducible issue](https://github.com/visualdevops7355/visualdevops7355/issues/new?title=%5BVelora%200.24%5D%20). Please omit personal information.
+          NOTES
+          gh release create velora-v0.24.0-preview Velora-0.24.0-Setup-x64.exe Velora-0.24.0-Android.apk Velora-Web.html SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false \
+            --title 'Velora Browser 0.24 · Windows and Android preview' --notes-file release-notes.md

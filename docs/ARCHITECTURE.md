@@ -1,6 +1,10 @@
-# Velora web architecture
+# Velora architecture
 
 [Open the demo](https://velora-visualdevops7355.insightfulcherry128.chatgpt.site/?v=23) · [Test the interface](TESTING.md) · [Project overview](../README.md)
+
+## One interface, three environments
+
+The web demo renders an external link after a search. The [Windows and Android hosts](NATIVE.md) use the same tab model to display the requested site in a separate page view inside Velora. Only the local interface receives the host API. A website has no reason to see the profile picker, reminders or wallpaper library.
 
 ## A profile switch from click to reload
 
@@ -18,7 +22,7 @@ This design makes it easy to switch between workspaces on one laptop. All profil
 | [tools/portable.mjs](../tools/portable.mjs) | Inlines scripts, styles, artwork and attribution, then calculates script hashes for the portable HTML |
 | [tests/browser.mjs](../tests/browser.mjs) | Runs user interactions in isolated Chrome contexts with Playwright |
 
-## Where the data goes
+## Where the web demo sends data
 
 - **Preferences and bookmarks** use Web Storage. The active profile for a tab can also be remembered in session storage. A newly opened browser, another origin and a separate device have independent storage.
 - **Uploaded wallpapers** are resized in a canvas and saved in IndexedDB. Built-in backgrounds ship with the web edition.

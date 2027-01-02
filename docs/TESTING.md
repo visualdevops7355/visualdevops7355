@@ -1,4 +1,25 @@
-# Testing Velora 0.23
+# Testing Velora
+
+## Native preview 0.24
+
+[Windows and Android downloads](https://github.com/visualdevops7355/visualdevops7355/releases/tag/velora-v0.24.0-preview) · [Build guide and known limits](NATIVE.md)
+
+| Run | Coverage |
+| --- | --- |
+| [Windows x64](https://github.com/visualdevops7355/visualdevops7355/actions/runs/53165358505) | Install, open a real HTTPS page inside Velora, check that the page has no preload API or Node.js access, create and close a tab, go home and uninstall |
+| [Windows signature](https://github.com/visualdevops7355/visualdevops7355/actions/runs/53254002117) | Match the build archive, the signed installer digest and the temporary certificate. Windows publisher trust is separate. |
+| [Android API 35](https://github.com/visualdevops7355/visualdevops7355/actions/runs/53255336320) | Verify APK, install, start, open and close the menu, visit example.org, press Back, stop the app and verify two tabs on a cold launch with a separate Android instrumentation APK |
+| [Shared interface](https://github.com/visualdevops7355/visualdevops7355/actions/runs/53165066407) | Check page state, menus, navigation and tab creation using simulated host messages on two screen sizes |
+
+### Try these next on a test device
+
+1. In **Personal**, bookmark a sample URL. Create **College** and verify the bookmark list starts empty. Return to **Personal** and reopen the bookmark.
+2. Rotate an Android device on a web page or resize the desktop window. Check that the toolbar stays visible and the menu appears over the page.
+3. Disconnect the network, load a new HTTPS address, then reconnect and reload. Record the exact page and what the Retry or Reload control did.
+4. Select a sample image, check the preview and cancel. Test a camera only on a device where you can grant permission. Do not share private images.
+5. Export a small bookmark list and import it into a new profile. Keep the exported file private.
+
+## Web demo 0.23
 
 **[Open the demo](https://velora-visualdevops7355.insightfulcherry128.chatgpt.site/?v=23)** in a regular browser window. No account is needed. Use example links and a non-sensitive image. The demo is separate from the Windows and Android test builds.
 
@@ -47,8 +68,8 @@ To check the hosted version as well, run `node tests/browser.mjs --live`. This u
 
 ## Report a reproducible bug
 
-[Open a Velora issue](https://github.com/visualdevops7355/visualdevops7355/issues/new?title=%5BVelora%5D%20&body=**Device%2C%20OS%20and%20browser%20version**%0A%0A**Where%20I%20tested**%0ALive%20demo%20%2F%20local%20web%20%2F%20portable%20HTML%0A%0A**Steps%20to%20reproduce**%0A1.%20%0A2.%20%0A%0A**Expected**%0A%0A**Actual**%0A%0APlease%20remove%20personal%20information%20and%20private%20links%20from%20screenshots.). Include your operating system, browser version and screen size, then list the exact steps, expected result and actual result. Redact personal information from screenshots. Never include passwords, saved private URLs, cookies or tokens.
+[Open a Velora issue](https://github.com/visualdevops7355/visualdevops7355/issues/new?title=%5BVelora%5D%20&body=**Device%2C%20OS%20and%20browser%20version**%0A%0A**Where%20I%20tested**%0AWindows%20%2F%20Android%20%2F%20web%0A%0A**Steps%20to%20reproduce**%0A1.%20%0A2.%20%0A%0A**Expected**%0A%0A**Actual**%0A%0APlease%20remove%20personal%20information%20and%20private%20links%20from%20screenshots.). Include your operating system, browser version and screen size, then list the exact steps, expected result and actual result. Redact personal information from screenshots. Never include passwords, saved private URLs, cookies or tokens.
 
 ## Scope
 
-The Windows package uses a test signature. Android startup and recovery have not been validated on physical devices. Use the web demo for public testing.
+The Windows installer and APK are test-signed. Phone-width Chrome tests and the Android emulator cover different things. The emulator test uses the app’s real WebViews and programmatically activates menu controls. A separate accessibility-based tap script returned inconsistent results when locating controls, so physical touch targets and camera hardware still need validation.
