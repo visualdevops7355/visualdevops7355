@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+test "$GITHUB_ACTIONS" = true
+export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+image='system-images;android-35;google_apis;x86_64'
+sdkmanager emulator "$image" > build/android/sdk.log
+echo no | avdmanager create avd -n VeloraQA -k "$image" -d pixel_6 --force
+if ! test -w /dev/kvm; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
+emulator -avd VeloraQA -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -cores 2 -memory 3072 >build/android/emulator.log 2>&1 &
+pid=$!
+trap 'adb emu kill >/dev/null 2>&1 || true' EXIT
+for i in $(seq 1 115); do
+  if ! kill -0 "$pid" 2>/dev/null; then tail -40 build/android/emulator.log; exit 1; fi
+  if adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; then break; fi
+  sleep 3
+done
+adb shell getprop sys.boot_completed | grep -q 1
+adb shell input keyevent 82
+adb shell settings put global window_animation_scale 0
+adb shell settings put global transition_animation_scale 0
+adb shell settings put global animator_duration_scale 0
+adb install out/Velora-0.24.0-Android.apk
+adb shell dumpsys webviewupdate | head -15
+adb logcat -c
+if ! python3 native/android/smoke.py; then
+  adb logcat -d -t 1600 | grep -E 'chromium|AndroidRuntime|FATAL EXCEPTION|MainActivity|velora.preview|crash_dump|WebView|Error|Render process' | tail -55 || true
+  exit 1
+fi
+adb uninstall io.github.visualdevops7355.velora.preview
