@@ -10,7 +10,7 @@ node native/prepare.mjs android
 "$tools/aapt2" compile --dir native/android/res -o "$dir/res.zip"
 "$tools/aapt2" link -I "$jar" --manifest native/android/AndroidManifest.xml \
   -A "$dir/ui" -o "$dir/base.apk" "$dir/res.zip"
-javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$jar" -d "$dir/classes" native/android/MainActivity.java
+javac -encoding UTF-8 --release 8 -classpath "$jar" -d "$dir/classes" native/android/MainActivity.java
 jar cf "$dir/classes.jar" -C "$dir/classes" .
 "$tools/d8" --release --min-api 29 --lib "$jar" --output "$dir/dex" "$dir/classes.jar"
 zip -q -j "$dir/base.apk" "$dir/dex/classes.dex"

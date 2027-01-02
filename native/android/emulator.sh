@@ -5,8 +5,11 @@ export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/c
 image='system-images;android-35;google_apis;x86_64'
 sdkmanager emulator "$image" > build/android/sdk.log
 echo no | avdmanager create avd -n VeloraQA -k "$image" -d pixel_6 --force
-if ! test -w /dev/kvm; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
-emulator -avd VeloraQA -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -cores 2 -memory 3072 >build/android/emulator.log 2>&1 &
+if ! test -w /dev/kvm; then
+  if ! command -v setfacl >/dev/null; then sudo apt-get install -y acl; fi
+  sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+fi
+emulator -avd VeloraQA -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader -cores 2 -memory 3072 >build/android/emulator.log 2>&1 &
 pid=$!
 trap 'adb emu kill >/dev/null 2>&1 || true' EXIT
 for i in $(seq 1 115); do
