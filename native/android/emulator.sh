@@ -32,9 +32,17 @@ adb shell settings put global animator_duration_scale 0
 adb install out/Velora-0.24.0-Android.apk
 adb shell dumpsys webviewupdate | head -15
 adb logcat -c
-if ! python3 native/android/smoke.py; then
-  adb logcat -d -t 3000 | grep -E 'chromium|AndroidRuntime|FATAL EXCEPTION|MainActivity|velora.preview|crash_dump|WebView|Error|Render process' | tail -55 || true
-  adb shell dumpsys window | grep -m1 mCurrentFocus || true
-  exit 1
-fi
+adb install -t build/android/test/instrumentation.apk
+run_case(){
+  adb shell am instrument -w -e phase "$1" io.github.visualdevops7355.velora.test/.Smoke | tee "build/android/$1.log"
+  if ! grep -q "velora=$2" "build/android/$1.log"; then
+    adb logcat -d -t 4000 | grep -E 'chromium|AndroidRuntime|FATAL EXCEPTION|MainActivity|velora.preview|crash_dump|WebView|Render process' | tail -45 || true
+    exit 1
+  fi
+}
+run_case navigation NAVIGATION_OK
+adb shell am force-stop io.github.visualdevops7355.velora.preview
+run_case restart RESTART_OK
+echo 'PASS Android emulator launch, menu, HTTPS browsing, Back and cold restart'
+adb uninstall io.github.visualdevops7355.velora.test
 adb uninstall io.github.visualdevops7355.velora.preview

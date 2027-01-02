@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.visualdevops7355.velora.test">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35"/>
+    <instrumentation android:name=".Smoke" android:targetPackage="io.github.visualdevops7355.velora.preview"/>
+    <application android:label="Velora CI checks" android:allowBackup="false" android:testOnly="true"/>
+</manifest>
