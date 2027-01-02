@@ -2,9 +2,15 @@
 set -euo pipefail
 test "$GITHUB_ACTIONS" = true
 export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+export ANDROID_USER_HOME="$HOME/.android"
+export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+mkdir -p "$ANDROID_AVD_HOME"
 image='system-images;android-35;google_apis;x86_64'
 sdkmanager emulator "$image" > build/android/sdk.log
-echo no | avdmanager create avd -n VeloraQA -k "$image" -d pixel_6 --force
+echo no | avdmanager create avd -n VeloraQA -k "$image" -p "$ANDROID_AVD_HOME/VeloraQA.avd" -d pixel_6 --force
+test -s "$ANDROID_AVD_HOME/VeloraQA.avd/config.ini"
+printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-35\n' "$ANDROID_AVD_HOME/VeloraQA.avd" > "$ANDROID_AVD_HOME/VeloraQA.ini"
+emulator -list-avds
 if ! test -w /dev/kvm; then
   if ! command -v setfacl >/dev/null; then sudo apt-get install -y acl; fi
   sudo setfacl -m "u:$(id -un):rw" /dev/kvm
