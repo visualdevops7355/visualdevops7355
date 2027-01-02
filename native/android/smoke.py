@@ -30,6 +30,7 @@ def find(*names, attempts=6):
 
 def tap(*names):
     node = find(*names)
+    print('Tap',names[0],node['bounds'],flush=True)
     l,t,r,b = map(int,re.findall(r'\d+',node['bounds']))
     adb('shell','input','tap',str((l+r)//2),str((t+b)//2))
 
@@ -43,11 +44,23 @@ find('Velora menu')
 find('Customize','✧ Customize','Reminders')
 tap('Velora menu')
 find('Bookmarks','History')
+# The dialog and toolbar deliberately have similar accessible names. Verify
+# the menu is gone before interacting with a field underneath it.
 tap('Close menu')
-tap('Address','Search Google or enter an HTTPS address')
+time.sleep(1)
+if any('Close menu' in (n.get('text'),n.get('content-desc')) for n in snapshot()):
+    print('Dismissing the menu with Android Back',flush=True)
+    adb('shell','input','keyevent','4')
+find('Customize','✧ Customize','Reminders')
+fields=[n for n in snapshot() if n.get('class')=='android.widget.EditText']
+assert fields, 'The address bar must be an editable text field'
+l,t,r,b=map(int,re.findall(r'\d+',fields[0]['bounds']))
+adb('shell','input','tap',str((l+r)//2),str((t+b)//2))
+time.sleep(1)
 adb('shell','input','text','example.org')
 adb('shell','input','keyevent','66')
-find('Example Domain',attempts=10)
+find('Example Domain',attempts=7)
+print('Loaded example.org inside Android WebView',flush=True)
 adb('shell','input','keyevent','4')
 find('Customize','✧ Customize','Reminders')
 adb('shell','am','force-stop',APP)

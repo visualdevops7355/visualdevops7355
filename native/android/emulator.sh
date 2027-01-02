@@ -25,6 +25,7 @@ for i in $(seq 1 115); do
 done
 adb shell getprop sys.boot_completed | grep -q 1
 adb shell input keyevent 82
+adb shell settings put secure show_ime_with_hard_keyboard 0
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
@@ -32,7 +33,8 @@ adb install out/Velora-0.24.0-Android.apk
 adb shell dumpsys webviewupdate | head -15
 adb logcat -c
 if ! python3 native/android/smoke.py; then
-  adb logcat -d -t 1600 | grep -E 'chromium|AndroidRuntime|FATAL EXCEPTION|MainActivity|velora.preview|crash_dump|WebView|Error|Render process' | tail -55 || true
+  adb logcat -d -t 3000 | grep -E 'chromium|AndroidRuntime|FATAL EXCEPTION|MainActivity|velora.preview|crash_dump|WebView|Error|Render process' | tail -55 || true
+  adb shell dumpsys window | grep -m1 mCurrentFocus || true
   exit 1
 fi
 adb uninstall io.github.visualdevops7355.velora.preview
