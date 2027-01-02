@@ -1,0 +1,30 @@
+name: Check public Velora downloads
+on:
+  push:
+    branches: [velora]
+    paths: ['checksums/0.24.0.txt', '.github/workflows/downloads.yml']
+permissions:
+  contents: read
+jobs:
+  downloads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test direct downloads without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/release-check
+          cd build/release-check
+          url=https://github.com/visualdevops7355/visualdevops7355/releases/download/velora-v0.24.0-preview
+          for asset in SHA256SUMS.txt Velora-0.24.0-Android.apk Velora-0.24.0-Setup-x64.exe Velora-Web.html; do
+            curl --disable -fLsS --retry 3 --max-time 165 --proto '=https' "$url/$asset" -o "$asset"
+          done
+          cmp SHA256SUMS.txt ../../checksums/0.24.0.txt
+          sha256sum --check ../../checksums/0.24.0.txt
+          file Velora-0.24.0-Setup-x64.exe Velora-0.24.0-Android.apk
+          unzip -tqq Velora-0.24.0-Android.apk
+          echo 'PASS anonymous downloads and checksums'

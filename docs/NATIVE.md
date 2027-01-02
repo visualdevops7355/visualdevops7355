@@ -16,7 +16,7 @@ Use sample data on a test device. Both packages use temporary test certificates.
 
 ## Verify a download
 
-Compare the SHA-256 value with [the checksum file](https://github.com/visualdevops7355/visualdevops7355/releases/download/velora-v0.24.0-preview/SHA256SUMS.txt) from the same release. This checks whether you have the file that was published. The test certificate does not establish the identity of the publisher.
+Compare the SHA-256 value with [the checksum file](https://github.com/visualdevops7355/visualdevops7355/releases/download/velora-v0.24.0-preview/SHA256SUMS.txt) from the same release or use the [copy in this repository](../checksums/0.24.0.txt). This checks whether you have the file that was published. The test certificate does not establish the identity of the publisher.
 
 ```powershell
 Get-FileHash .\Velora-0.24.0-Setup-x64.exe -Algorithm SHA256
