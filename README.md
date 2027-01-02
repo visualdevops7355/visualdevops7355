@@ -1,36 +1,33 @@
 # Hi, I'm Vishal 👋
 
-I'm a BCA student learning full-stack development. I like tracing what happens after someone clicks a button, from the browser request to the database write and back to the screen.
+I'm a BCA student looking for a **full-stack web development internship**. I work with JavaScript, Node.js and SQLite. I like tracing a button click through an API to a database write, then testing what the user sees.
 
 ## Featured projects
 
-| Project | Try it | Explore the code |
-| --- | --- | --- |
-| **CampusHub** · College management portal | [Open campus](https://campushub-visualdevops7355.insightfulcherry128.chatgpt.site/demo) | [Repository](https://github.com/visualdevops7355/CampusHub) |
-| **Velora** · Personal browser workspace | [Web demo](https://velora-visualdevops7355.insightfulcherry128.chatgpt.site/?v=23) · [Downloads](https://github.com/visualdevops7355/Velora/releases/tag/velora-v0.24.0-preview) | [Repository](https://github.com/visualdevops7355/Velora) |
+Open either screenshot to try the project without signing in.
 
-### 01 · CampusHub
+| CampusHub · College portal | Velora · Browser |
+| --- | --- |
+| [![CampusHub dashboard showing attendance, assignments and notices](https://raw.githubusercontent.com/visualdevops7355/CampusHub/main/docs/student.webp)](https://campushub-visualdevops7355.insightfulcherry128.chatgpt.site/demo) | [![Velora start page with a clock, weather and shortcuts](https://raw.githubusercontent.com/visualdevops7355/Velora/main/docs/home.png)](https://velora-visualdevops7355.insightfulcherry128.chatgpt.site/?v=23) |
+| [Live demo](https://campushub-visualdevops7355.insightfulcherry128.chatgpt.site/demo) · [Code](https://github.com/visualdevops7355/CampusHub) · [Tests](https://github.com/visualdevops7355/CampusHub/actions/workflows/tests.yml) | [Web demo](https://velora-visualdevops7355.insightfulcherry128.chatgpt.site/?v=23) · [Code](https://github.com/visualdevops7355/Velora) · [Tests](https://github.com/visualdevops7355/Velora/actions/workflows/tests.yml) |
+| Node.js · SQLite · Cloudflare Workers · D1 | JavaScript · Electron · Java · Android WebView |
 
-CampusHub is a college portal for a fictional campus. Submit an assignment as a student, grade it as faculty, then switch back to see the result. The public demo keeps changes in your browser.
+### CampusHub · Grading a submission
 
-[![CampusHub student dashboard with attendance and coursework](https://raw.githubusercontent.com/visualdevops7355/CampusHub/main/docs/student.webp)](https://campushub-visualdevops7355.insightfulcherry128.chatgpt.site/demo)
+In **Campus portal → Faculty → Assignments**, publish a question with a future deadline. Keep the same student selected, submit an answer as **Student** and grade it **0** as **Faculty**. Check **Student → Results**. Zero counts toward the average and the graded answer is locked.
 
-**Built with** JavaScript, HTML, CSS, Node.js, SQLite, Cloudflare Workers and D1.
+The demo stores fictional records in your browser. The local server uses SQLite to keep one submission per student per assignment.
 
-[Try the demo](https://campushub-visualdevops7355.insightfulcherry128.chatgpt.site/demo) · [Source code](https://github.com/visualdevops7355/CampusHub) · [How the portal works](https://github.com/visualdevops7355/CampusHub/blob/main/docs/ARCHITECTURE.md)
+[Follow the request into SQL](https://github.com/visualdevops7355/CampusHub/blob/main/docs/ARCHITECTURE.md) · [See the browser test](https://github.com/visualdevops7355/CampusHub/blob/main/scripts/check-demo.mjs)
 
-### 02 · Velora Browser
+### Velora · Keeping bookmarks separate
 
-Velora lets you keep college work and personal links in separate local profiles. Create a **College** profile, save a bookmark and pick a wallpaper. Switch back to **Personal** to see what stays with each profile.
+In **Personal**, save a link through **⋮ → Bookmarks → Add a web address**. Use the avatar to create a **College** profile. Save a different link twice and reload. College keeps one copy. Switch back to Personal to see your original bookmark.
 
-[![Velora start page with a mountain sunset, clock, weather and shortcuts](https://raw.githubusercontent.com/visualdevops7355/Velora/main/docs/home.png)](https://velora-visualdevops7355.insightfulcherry128.chatgpt.site/?v=23)
+Each profile uses its own storage keys on the same device. The web demo opens sites in a separate tab. The Windows and Android previews open them inside the app.
 
-**Built with** JavaScript, Electron and Java. The web, Windows and Android editions share the same tab controls and start page. I use Playwright and GitHub Actions to test navigation and installation.
+[Explore the design](https://github.com/visualdevops7355/Velora/blob/main/docs/ARCHITECTURE.md) · [See the browser test](https://github.com/visualdevops7355/Velora/blob/main/tests/browser.mjs) · [Windows and Android previews](https://github.com/visualdevops7355/Velora/releases/tag/velora-v0.24.0-preview)
 
-[Try the web demo](https://velora-visualdevops7355.insightfulcherry128.chatgpt.site/?v=23) · [Windows and Android test builds](https://github.com/visualdevops7355/Velora/releases/tag/velora-v0.24.0-preview) · [Source code](https://github.com/visualdevops7355/Velora) · [Testing guide](https://github.com/visualdevops7355/Velora/blob/main/docs/TESTING.md)
+## What I'm practising
 
-## What I'm learning
-
-- Building responsive interfaces that work on phones and laptops
-- Designing APIs and testing who can read or update each record
-- Practising Java and data structures alongside web development
+API permissions, Playwright tests for desktop and mobile layouts, and data structures in Java.
