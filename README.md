@@ -7,7 +7,7 @@ I'm a BCA student learning full-stack development. I like tracing what happens a
 | Project | Try it | Explore the code |
 | --- | --- | --- |
 | **CampusHub** · College management portal | [Open campus](https://campushub-visualdevops7355.insightfulcherry128.chatgpt.site/demo) | [Repository](https://github.com/visualdevops7355/CampusHub) |
-| **Velora** · Personal browser workspace | [Open Velora](https://velora-visualdevops7355.insightfulcherry128.chatgpt.site/?v=23) | [Web project](https://github.com/visualdevops7355/visualdevops7355/tree/velora) |
+| **Velora** · Personal browser workspace | [Web demo](https://velora-visualdevops7355.insightfulcherry128.chatgpt.site/?v=23) · [Downloads](https://github.com/visualdevops7355/visualdevops7355/releases/tag/velora-v0.24.0-preview) | [Project source](https://github.com/visualdevops7355/visualdevops7355/tree/velora) |
 
 ### 01 · CampusHub
 
@@ -25,9 +25,9 @@ Velora lets you keep college work and personal links in separate local profiles.
 
 [![Velora start page with a mountain sunset, clock, weather and shortcuts](https://raw.githubusercontent.com/visualdevops7355/visualdevops7355/velora/docs/home.png)](https://velora-visualdevops7355.insightfulcherry128.chatgpt.site/?v=23)
 
-**Built with** JavaScript, HTML, CSS, Web Storage and IndexedDB. I use Playwright and GitHub Actions to test the interface in Chrome.
+**Built with** JavaScript, Electron and Java. The web, Windows and Android editions share the same tab controls and start page. I use Playwright and GitHub Actions to test navigation and installation.
 
-[Try the web demo](https://velora-visualdevops7355.insightfulcherry128.chatgpt.site/?v=23) · [Source code](https://github.com/visualdevops7355/visualdevops7355/tree/velora) · [Testing guide](https://github.com/visualdevops7355/visualdevops7355/blob/velora/docs/TESTING.md)
+[Try the web demo](https://velora-visualdevops7355.insightfulcherry128.chatgpt.site/?v=23) · [Windows and Android test builds](https://github.com/visualdevops7355/visualdevops7355/releases/tag/velora-v0.24.0-preview) · [Source code](https://github.com/visualdevops7355/visualdevops7355/tree/velora) · [Testing guide](https://github.com/visualdevops7355/visualdevops7355/blob/velora/docs/TESTING.md)
 
 ## What I'm learning
 
